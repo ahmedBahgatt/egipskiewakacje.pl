@@ -277,6 +277,15 @@ export const tour = defineType({
       validation: (rule) => rule.min(0).max(18),
     }),
     defineField({
+      name: "priceChildAgeMax",
+      title: "Child age - to (optional)",
+      type: "number",
+      group: "pricing",
+      description:
+        "Oldest age that still pays the child fare, used by the booking form and WhatsApp message (e.g. 9 means the child bracket is 5-9). Leave empty to use the site default of 11.",
+      validation: (rule) => rule.min(0).max(18),
+    }),
+    defineField({
       name: "priceInfantFree",
       title: "Youngest children free",
       type: "boolean",

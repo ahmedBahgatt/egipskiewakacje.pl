@@ -275,6 +275,7 @@ export function mapTour(raw: RawTour): Tour | null {
       // Mirror local exactly: these optional fields are set only when the tour
       // actually has them (per-person tours), not defaulted for boat/vehicle tours.
       ...(typeof p.childAgeMin === "number" ? { childAgeMin: p.childAgeMin } : {}),
+      ...(typeof p.childAgeMax === "number" ? { childAgeMax: p.childAgeMax } : {}),
       ...(typeof p.infantFree === "boolean" ? { infantFree: p.infantFree } : {}),
       ...(p.note ? { note: p.note } : {}),
       ...(p.choiceLabel ? { choiceLabel: p.choiceLabel } : {}),

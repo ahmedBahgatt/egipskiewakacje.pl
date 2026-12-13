@@ -49,6 +49,17 @@ describe("buildBookingMessage", () => {
     expect(buildBookingMessage(base)).not.toContain("Dzieci");
   });
 
+  it("defaults the children bracket to 5-11 when no age range is given", () => {
+    const msg = buildBookingMessage({ ...base, children: 1 });
+    expect(msg).toContain("Dzieci 5–11 lat: 1");
+  });
+
+  it("uses the tour's configured child age range in the children line", () => {
+    const msg = buildBookingMessage({ ...base, children: 2, childAgeMin: 5, childAgeMax: 9 });
+    expect(msg).toContain("Dzieci 5–9 lat: 2");
+    expect(msg).not.toContain("Dzieci 5–11 lat");
+  });
+
   it("carries the selected price option (e.g. guide-language tier) when one is chosen", () => {
     const msg = buildBookingMessage({
       ...base,

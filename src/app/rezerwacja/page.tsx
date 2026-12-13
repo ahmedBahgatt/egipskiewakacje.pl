@@ -41,6 +41,8 @@ export default async function Page() {
     departure: t.departure,
     destination: t.destination,
     canonicalPath: t.seo.canonicalPath,
+    childAgeMin: t.price.childAgeMin,
+    childAgeMax: t.price.childAgeMax,
   }));
 
   return (

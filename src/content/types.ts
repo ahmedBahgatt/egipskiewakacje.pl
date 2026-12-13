@@ -120,6 +120,12 @@ export interface PriceTier {
   options: PriceOption[];
   /** Age below which infants travel free (person tours) - for messaging only. */
   childAgeMin?: number;
+  /**
+   * Oldest age that still pays the child fare (person tours). Drives the booking
+   * form's children-count label and the WhatsApp message range. When unset, the
+   * site default of 11 applies, so existing tours keep their 5-11 bracket.
+   */
+  childAgeMax?: number;
   infantFree?: boolean;
   /** Optional short note under the price table (e.g. transfer/season caveat). */
   note?: string;

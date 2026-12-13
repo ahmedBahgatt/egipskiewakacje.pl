@@ -3,14 +3,15 @@
  * The form must NOT open WhatsApp unless this returns `valid: true`.
  *
  * Minimum-friction booking: no name, no per-child ages. `children` is the count
- * of paying children aged 5-11 only (under-5s are free and not collected).
+ * of paying children in the tour's child bracket only (under-min children are
+ * free and not collected); the bracket's upper bound is per-tour configurable.
  */
 
 export interface BookingValues {
   date: string; // ISO yyyy-mm-dd from <input type="date">
   hotel: string;
   adults: number;
-  /** Paying children aged 5-11. */
+  /** Paying children in the tour's child bracket. */
   children: number;
   notes?: string;
 }

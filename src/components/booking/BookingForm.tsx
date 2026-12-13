@@ -14,6 +14,10 @@ export interface BookingTourOption {
   departure: string;
   destination: string;
   canonicalPath: string;
+  /** Youngest paying child age (default 5). */
+  childAgeMin?: number;
+  /** Oldest paying child age (default 11). Drives the children-count label. */
+  childAgeMax?: number;
 }
 
 /** A selectable purchase choice (e.g. a guide-language fare tier). */
@@ -73,6 +77,9 @@ export function BookingForm({
   const [started, setStarted] = useState(false);
 
   const activeTour = tours.find((t) => t.slug === tourSlug) ?? tours[0];
+  const childAgeMin = activeTour?.childAgeMin ?? 5;
+  const childAgeMax = activeTour?.childAgeMax ?? 11;
+  const childrenLabel = `Dzieci ${childAgeMin}–${childAgeMax} lat`;
 
   function onFirstInteraction() {
     if (started) return;
@@ -104,6 +111,8 @@ export function BookingForm({
       hotel,
       adults,
       children,
+      childAgeMin,
+      childAgeMax,
       ...(chosen ? { choice: chosen } : {}),
       notes,
       pageUrl: absoluteUrl(tour.canonicalPath),
@@ -229,7 +238,7 @@ export function BookingForm({
           </div>
 
           <div className={styles.field}>
-            <label htmlFor={fieldId.children}>Dzieci 5–11 lat</label>
+            <label htmlFor={fieldId.children}>{childrenLabel}</label>
             <input
               id={fieldId.children}
               type="number"

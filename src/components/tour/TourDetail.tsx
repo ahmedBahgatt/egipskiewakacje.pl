@@ -80,6 +80,8 @@ export function TourDetail({
     departure: tour.departure,
     destination: tour.destination,
     canonicalPath: tour.seo.canonicalPath,
+    childAgeMin: tour.price.childAgeMin,
+    childAgeMax: tour.price.childAgeMax,
   };
 
   const head = priceHeadline(tour.price);

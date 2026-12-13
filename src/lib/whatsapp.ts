@@ -16,8 +16,12 @@ export interface BookingMessageInput {
   date: string;
   hotel: string;
   adults: number;
-  /** Paying children aged 5-11. Under-5s are free and never collected here. */
+  /** Paying children in the tour's child bracket. Under-min children are free and never collected here. */
   children?: number;
+  /** Youngest paying child age for the label (default 5). */
+  childAgeMin?: number;
+  /** Oldest paying child age for the label (default 11). */
+  childAgeMax?: number;
   /**
    * Selected price option when the tour offers selectable purchase choices
    * (e.g. a guide-language tier). Carries the exact fare the customer picked so
@@ -32,9 +36,9 @@ export interface BookingMessageInput {
 /**
  * Build the human-readable Polish booking message (before URL-encoding).
  * Booking intent is explicit ("Chcę zarezerwować..."). Only fields the customer
- * actually submitted are included - no placeholder/default rows, no under-5s,
- * no empty optionals. The children line appears only when there is at least one
- * paying child (5-11); notes only when provided.
+ * actually submitted are included - no placeholder/default rows, no under-age
+ * children, no empty optionals. The children line appears only when there is at
+ * least one paying child (in the tour's bracket); notes only when provided.
  */
 export function buildBookingMessage(input: BookingMessageInput): string {
   const lines = [
@@ -48,7 +52,9 @@ export function buildBookingMessage(input: BookingMessageInput): string {
   ];
 
   if (typeof input.children === "number" && input.children > 0) {
-    lines.push(`Dzieci 5–11 lat: ${input.children}`);
+    const min = input.childAgeMin ?? 5;
+    const max = input.childAgeMax ?? 11;
+    lines.push(`Dzieci ${min}–${max} lat: ${input.children}`);
   }
 
   if (input.choice) {
