@@ -3904,17 +3904,18 @@ export const tours: Tour[] = [
     ],
     "price": {
       "mode": "perPerson",
-      "amount": 18,
+      "amount": 20,
       "unit": "os.",
       "currency": "USD",
       "from": false,
       "options": [
         {
           "label": "Dorosły",
-          "amount": 18,
+          "amount": 20,
           "currency": "USD"
         }
-      ]
+      ],
+      "note": "Opłata za park narodowy 1 USD od dorosłego i dziecka (poniżej 5 lat zwolnione), płatna na pokładzie."
     },
     "availabilityLabel": "Codziennie",
     "availabilityDays": [
@@ -3957,6 +3958,7 @@ export const tours: Tour[] = [
       "Widok na rafy i snorkeling"
     ],
     "excluded": [
+      "Obowiązkowa opłata za wstęp do parku narodowego - 1 USD od dorosłego i dziecka (poniżej 5 lat zwolnione), pobierana na pokładzie łodzi.",
       "Napoje",
       "Napiwki",
       "Wydatki własne"
@@ -3992,7 +3994,7 @@ export const tours: Tour[] = [
     ],
     "seo": {
       "title": "Rejs łodzią Seascope z Hurghady",
-      "description": "Dwugodzinny rejs łodzią Seascope z Hurghady: panoramiczne okna, rafy Morza Czerwonego i snorkeling. Transfer w cenie. Cena 18 USD za osobę.",
+      "description": "Dwugodzinny rejs łodzią Seascope z Hurghady: panoramiczne okna, rafy Morza Czerwonego i snorkeling. Transfer w cenie. Cena 20 USD za osobę + 1 USD opłaty za park narodowy na pokładzie.",
       "canonicalPath": "/wycieczki-z-hurghady/lodz-seascope/",
       "ogImage": "/media/og/hurghada.jpg"
     },
