@@ -14,10 +14,10 @@ interface TourLd {
   "@id"?: unknown;
   name: string;
   url: string;
-  brand?: { "@id"?: string };
+  brand?: { "@type"?: string; name?: string };
   provider?: { "@id"?: string };
-  offers: { "@type": string; price: unknown; priceCurrency: unknown; url: unknown };
-  itinerary: { "@type": string; itemListElement: { item: { "@type": string } }[] };
+  offers: { "@type": string; price: unknown; priceCurrency: unknown; availability?: unknown; url: unknown };
+  itinerary: { "@type": string; itemListElement: { "@type": string; position: number; name: string }[] };
 }
 
 const ld = (t: Tour): TourLd => tourJsonLd(t) as unknown as TourLd;
@@ -41,10 +41,14 @@ describe("tourJsonLd - Product + TouristTrip structured data", () => {
     expect(node["@id"]).not.toBe(ld(perVehicle)["@id"]);
   });
 
-  it("links brand and provider to the Organization node", () => {
+  it("emits an inline Brand entity and links provider to the Organization node", () => {
     const node = ld(dayTour);
     const orgId = "https://egipskiewakacje.pl/#organization";
-    expect(node.brand?.["@id"]).toBe(orgId);
+    // brand is a proper inline Brand entity (name), not a bare @id reference:
+    // Google's merchant-listing validator flags a bare {@id} as an invalid brand type.
+    expect(node.brand?.["@type"]).toBe("Brand");
+    expect(node.brand?.name).toBe("Egipskie Wakacje");
+    // provider still resolves to the preserved, site-wide Organization node.
     expect(node.provider?.["@id"]).toBe(orgId);
   });
 
@@ -56,6 +60,7 @@ describe("tourJsonLd - Product + TouristTrip structured data", () => {
       expect(node.offers["@type"]).toBe("Offer");
       expect(node.offers.price).toBe(mode.price.amount);
       expect(node.offers.priceCurrency).toBe(mode.price.currency);
+      expect(node.offers.availability).toBe("https://schema.org/InStock");
       expect(typeof node.offers.url).toBe("string");
     }
   });
@@ -75,7 +80,7 @@ describe("tourJsonLd - Product + TouristTrip structured data", () => {
     }
   });
 
-  it("invents no reviews, ratings, stock, validity window or retail ids", () => {
+  it("invents no reviews, ratings, validity window or retail ids", () => {
     for (const t of tours) {
       const s = JSON.stringify(tourJsonLd(t));
       for (const banned of [
@@ -84,13 +89,13 @@ describe("tourJsonLd - Product + TouristTrip structured data", () => {
         "\"review\"",
         "ratingValue",
         "reviewCount",
-        "availability",
-        "InStock",
         "priceValidUntil",
         "\"sku\"",
         "\"gtin",
         "\"mpn\"",
         "itemCondition",
+        "shippingDetails",
+        "hasMerchantReturnPolicy",
       ]) {
         expect(s, `${t.slug} must not emit ${banned}`).not.toContain(banned);
       }
@@ -105,10 +110,15 @@ describe("tourJsonLd - Product + TouristTrip structured data", () => {
     }
   });
 
-  it("preserves the TouristTrip itinerary as an ItemList of attractions", () => {
+  it("emits the itinerary as an ordered ItemList of named steps (not TouristAttraction)", () => {
     const node = ld(dayTour);
     expect(node.itinerary["@type"]).toBe("ItemList");
     expect(node.itinerary.itemListElement.length).toBe(dayTour.itinerary.length);
-    expect(node.itinerary.itemListElement[0].item["@type"]).toBe("TouristAttraction");
+    const first = node.itinerary.itemListElement[0];
+    expect(first["@type"]).toBe("ListItem");
+    expect(first.position).toBe(1);
+    expect(first.name).toBe(dayTour.itinerary[0].title);
+    // operational steps (pickup, transfer, return) must NOT be mislabeled as attractions
+    expect(JSON.stringify(node.itinerary)).not.toContain("TouristAttraction");
   });
 });

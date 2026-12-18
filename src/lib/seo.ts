@@ -248,16 +248,28 @@ export function collectionPageJsonLd(opts: {
  *    excursion is a valid Product - it is NOT misrepresented as a physical retail item.
  * One node, one stable `@id` - no duplicate Product/TouristTrip describing the same tour.
  *
- * Offer carries ONLY the real, authoritative headline price (`tour.price.amount`, the
- * single source of truth that also drives the booking card and listing cards). It always
- * maps to a genuine bookable option (adult / one-dive / per-buggy base), never a free
- * infant price. Deliberately absent, because we cannot state them truthfully:
+ * Offer carries the real, authoritative headline price (`tour.price.amount`, the single
+ * source of truth that also drives the booking card and listing cards). It always maps to
+ * a genuine bookable option (adult / one-dive / per-buggy base), never a free infant price.
+ *  - `availability: InStock` IS emitted. This is truthful, not a blind hardcode: the tours
+ *    query only ever yields `published` excursions, and booking is lead-gen (WhatsApp, pay
+ *    on site, no sold-out inventory), so every rendered tour page is genuinely bookable. A
+ *    suspended tour is unpublished -> not rendered -> emits no Offer at all (accurate).
+ *  - `brand` is an inline `Brand` entity (name = the site/agency), because every excursion
+ *    here is sold under the Egipskie Wakacje brand. `provider` stays a reference to the
+ *    `#organization` node (the Organization entity is preserved and emitted site-wide).
+ * Deliberately absent, because we cannot state them truthfully:
  *  - NO AggregateOffer for variants (Google advises against it for product variants);
  *    the full breakdown stays in the visible price table only.
- *  - NO `availability` / `InStock` - booking is confirmed on WhatsApp, we hold no live
- *    inventory; "daily/selected days" is a schedule, not stock.
- *  - NO `priceValidUntil`, no `sku`/`gtin`/`mpn`/condition, no merchant-listing fields.
+ *  - NO `priceValidUntil`, no `sku`/`gtin`/`mpn`/condition.
+ *  - NO `shippingDetails` / `hasMerchantReturnPolicy` - an excursion is a service, not a
+ *    shipped physical good; these merchant-listing warnings are expected and left as-is.
  *  - NO `aggregateRating` / `review` - there is no verified per-tour review data yet.
+ *
+ * The `itinerary` is an ItemList of plain ordered `ListItem`s (name = each step), NOT
+ * `TouristAttraction`: steps mix sightseeing with operational legs (hotel pickup, transfer,
+ * return), so typing every step as an attraction was semantically wrong. The full visible
+ * itinerary and its order are preserved.
  *
  * No `touristType` is emitted: schema.org `touristType` is about the kind of tourist a
  * trip suits, which we do not have reliable data for.
@@ -272,19 +284,20 @@ export function tourJsonLd(tour: Tour) {
     description: tour.shortDescription,
     url,
     image: (tour.gallery?.length ? tour.gallery : [tour.heroImage]).map(mediaOgImageUrl),
-    brand: { "@id": `${siteConfig.url}/#organization` },
+    brand: { "@type": "Brand", name: siteConfig.name },
     itinerary: {
       "@type": "ItemList",
       itemListElement: tour.itinerary.map((step, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: { "@type": "TouristAttraction", name: step.title },
+        name: step.title,
       })),
     },
     offers: {
       "@type": "Offer",
       price: tour.price.amount,
       priceCurrency: tour.price.currency,
+      availability: "https://schema.org/InStock",
       url,
     },
     provider: { "@id": `${siteConfig.url}/#organization` },
