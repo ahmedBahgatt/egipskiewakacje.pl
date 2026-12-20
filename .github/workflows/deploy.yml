@@ -75,6 +75,9 @@ jobs:
       - name: Build static export
         run: npm run build
 
+      - name: Content audit (brand independence / editorial leakage)
+        run: node scripts/content-audit.mjs out
+
       - name: Install Playwright (chromium)
         run: npx playwright install --with-deps chromium
 
