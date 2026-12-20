@@ -10058,14 +10058,14 @@ export const tours: Tour[] = [
     ],
     "price": {
       "mode": "perPerson",
-      "amount": 38,
+      "amount": 40,
       "unit": "os.",
       "currency": "USD",
       "from": true,
       "options": [
         {
           "label": "Dorosły",
-          "amount": 38,
+          "amount": 40,
           "currency": "USD"
         },
         {
@@ -10158,7 +10158,7 @@ export const tours: Tour[] = [
     "faqs": [
       {
         "question": "Ile kosztuje wycieczka dla dziecka?",
-        "answer": "Dzieci w wieku 5-11 lat płacą 23 USD, a dzieci poniżej 5 lat podróżują gratis. Cena dla osoby dorosłej to 38 USD."
+        "answer": "Dzieci w wieku 5-11 lat płacą 23 USD, a dzieci poniżej 5 lat podróżują gratis. Cena dla osoby dorosłej to 40 USD."
       },
       {
         "question": "Ile jest sesji snorkelingu?",
@@ -10175,7 +10175,7 @@ export const tours: Tour[] = [
     ],
     "seo": {
       "title": "Wyspa Tiran z Sharm el Sheikh - rejs i snorkeling",
-      "description": "Rejs na Wyspę Tiran z Sharm el Sheikh: 2x snorkeling na rafach, obiad i napoje na łodzi. Od 38 USD/os., dzieci taniej.",
+      "description": "Rejs na Wyspę Tiran z Sharm el Sheikh: 2x snorkeling na rafach, obiad i napoje na łodzi. Od 40 USD/os., dzieci taniej.",
       "canonicalPath": "/wycieczki-z-sharm-el-sheikh/wyspa-tiran-snorkeling/",
       "ogImage": "/media/og/sharm-el-sheikh.jpg"
     },
