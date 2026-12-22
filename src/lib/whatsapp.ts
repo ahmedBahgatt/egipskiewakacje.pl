@@ -18,6 +18,12 @@ export interface BookingMessageInput {
   adults: number;
   /** Paying children in the tour's child bracket. Under-min children are free and never collected here. */
   children?: number;
+  /**
+   * Uniform all-ages pricing: the form collected ONE participant count (in
+   * `adults`), so the message states a single "Liczba osób" line and never an
+   * adult/child split (no age tier exists). Omitted for ordinary tours.
+   */
+  uniform?: boolean;
   /** Youngest paying child age for the label (default 5). */
   childAgeMin?: number;
   /** Oldest paying child age for the label (default 11). */
@@ -48,10 +54,12 @@ export function buildBookingMessage(input: BookingMessageInput): string {
     `Miejsce wyjazdu: ${input.departure}`,
     `Data: ${input.date}`,
     `Hotel: ${input.hotel}`,
-    `Dorośli: ${input.adults}`,
+    input.uniform ? `Liczba osób: ${input.adults}` : `Dorośli: ${input.adults}`,
   ];
 
-  if (typeof input.children === "number" && input.children > 0) {
+  // Uniform all-ages tours have no child bracket: everyone is in the single
+  // "Liczba osób" count above, so no separate children line is ever added.
+  if (!input.uniform && typeof input.children === "number" && input.children > 0) {
     const min = input.childAgeMin ?? 5;
     const max = input.childAgeMax ?? 11;
     lines.push(`Dzieci ${min}–${max} lat: ${input.children}`);

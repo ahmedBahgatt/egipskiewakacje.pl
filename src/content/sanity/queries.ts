@@ -58,7 +58,7 @@ export const GROQ = {
       "currency": currency, "from": priceFrom,
       "options": priceOptions[]{ label, amount, currency, unit, note, free },
       "childAgeMin": priceChildAgeMin, "childAgeMax": priceChildAgeMax, "infantFree": priceInfantFree, "note": priceNote,
-      "choiceLabel": priceChoiceLabel
+      "choiceLabel": priceChoiceLabel, "uniform": priceUniformAllAges
     },
     availabilityLabel, availabilityDays, durationLabel,
     "pickupLabel": pickupTime, "returnLabel": returnTime, transport,

@@ -277,6 +277,7 @@ export function mapTour(raw: RawTour): Tour | null {
       ...(typeof p.childAgeMin === "number" ? { childAgeMin: p.childAgeMin } : {}),
       ...(typeof p.childAgeMax === "number" ? { childAgeMax: p.childAgeMax } : {}),
       ...(typeof p.infantFree === "boolean" ? { infantFree: p.infantFree } : {}),
+      ...(p.uniform ? { uniform: true } : {}),
       ...(p.note ? { note: p.note } : {}),
       ...(p.choiceLabel ? { choiceLabel: p.choiceLabel } : {}),
     },

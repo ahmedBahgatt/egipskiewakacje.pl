@@ -309,6 +309,14 @@ export const tour = defineType({
       validation: (rule) => rule.max(60),
     }),
     defineField({
+      name: "priceUniformAllAges",
+      title: "One price for every age",
+      type: "boolean",
+      group: "pricing",
+      description:
+        "Enable for tours with a single fixed price for every passenger regardless of age (no adult/child/infant split, no free tier). The booking form then shows a single participant counter instead of adults + children, the headline reads \"za osobę\", and the WhatsApp message sends one \"Liczba osób\" count. Leave off for ordinary adult/child/free tiers.",
+    }),
+    defineField({
       name: "transferSupplements",
       title: "Transfer Supplements",
       type: "array",

@@ -31,6 +31,21 @@ describe("buildBookingMessage", () => {
     expect(msg).not.toContain("sprawdzić dostępność");
   });
 
+  it("uniform all-ages tour: one 'Liczba osób' headcount, never an adult/child split", () => {
+    // A single fixed price for every passenger -> the form collects one count in
+    // `adults`; the message must say "Liczba osób" and never a "Dorośli"/"Dzieci" line.
+    const msg = buildBookingMessage({ ...base, adults: 3, children: 0, uniform: true });
+    expect(msg).toContain("Liczba osób: 3");
+    expect(msg).not.toContain("Dorośli");
+    expect(msg).not.toContain("Dzieci");
+  });
+
+  it("uniform tour ignores any stray children value (no discount/free tier exists)", () => {
+    const msg = buildBookingMessage({ ...base, adults: 2, children: 2, uniform: true });
+    expect(msg).toContain("Liczba osób: 2");
+    expect(msg).not.toContain("Dzieci");
+  });
+
   it("includes only submitted booking fields", () => {
     const msg = buildBookingMessage({ ...base, children: 2, notes: "Prosimy o odbiór z lobby" });
     expect(msg).toContain("Wycieczka: Wycieczka z Hurghady do Kairu");

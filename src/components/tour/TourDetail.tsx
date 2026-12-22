@@ -82,6 +82,7 @@ export function TourDetail({
     canonicalPath: tour.seo.canonicalPath,
     childAgeMin: tour.price.childAgeMin,
     childAgeMax: tour.price.childAgeMax,
+    uniform: tour.price.uniform,
   };
 
   const head = priceHeadline(tour.price);

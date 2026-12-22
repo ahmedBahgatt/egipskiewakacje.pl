@@ -40,12 +40,15 @@ export function priceUnit(price: Pick<PriceTier, "unit">): string {
  * deliberately stays "od"-free - the full matrix lives on the detail page.)
  */
 export function priceHeadline(
-  price: Pick<PriceTier, "amount" | "currency" | "unit"> & { from?: boolean },
+  price: Pick<PriceTier, "amount" | "currency" | "unit"> & { from?: boolean; uniform?: boolean },
 ): { value: string; captionLong: string; captionShort: string } {
   const base = formatMoney(price.amount, price.currency);
   const value = price.from ? `od ${base}` : base;
   const unit = price.unit ?? "";
   if (unit === "os." || unit === "osoba") {
+    // A uniform all-ages tour has no adult/child split, so the caption reads
+    // "za osobę" (every passenger), never "za osobę dorosłą".
+    if (price.uniform) return { value, captionLong: "za osobę", captionShort: "os." };
     return { value, captionLong: "za osobę dorosłą", captionShort: "dorosły" };
   }
   if (!unit) return { value, captionLong: "", captionShort: "" };

@@ -204,3 +204,78 @@ describe("Cairo excursions - November 2026 pricing", () => {
     expect(blob).not.toContain("279");
   });
 });
+
+describe("Jordania / Petra (Sharm) - uniform 280, Petra-only (Dec 2026)", () => {
+  const petra = tours.find(
+    (t) => t.destination === "sharm-el-sheikh" && t.slug === "jordania-petra-morze-martwe",
+  );
+
+  it("exists as the international Sharm tour", () => {
+    expect(petra).toBeTruthy();
+    expect(petra?.category).toBe("miedzynarodowe");
+  });
+
+  it("is one fixed 280 USD price for every age (no child/infant discount, no free tier)", () => {
+    expect(petra?.price.amount).toBe(280);
+    expect(petra?.price.from).toBe(false);
+    expect(petra?.price.uniform).toBe(true);
+    // Exactly one price line, priced at 280.
+    expect(petra?.price.options).toHaveLength(1);
+    expect(petra?.price.options[0]?.amount).toBe(280);
+    // No age-tier fields that could imply a child fare or a free infant.
+    expect(petra?.price.childAgeMin).toBeUndefined();
+    expect(petra?.price.childAgeMax).toBeUndefined();
+    expect(petra?.price.infantFree).toBeUndefined();
+    for (const o of petra?.price.options ?? []) {
+      expect(o.free).toBeFalsy();
+      expect(o.amount).toBe(280);
+    }
+  });
+
+  it("carries no obsolete age-based price anywhere in its content", () => {
+    const content = JSON.stringify({
+      shortDescription: petra?.shortDescription,
+      overview: petra?.overview,
+      highlights: petra?.highlights,
+      attractions: petra?.attractions,
+      itinerary: petra?.itinerary,
+      included: petra?.included,
+      excluded: petra?.excluded,
+      faqs: petra?.faqs,
+      price: petra?.price,
+      seo: petra?.seo,
+    });
+    for (const stale of ["255", "270", "240", "190", "120"]) {
+      expect(content.includes(stale), `stale price ${stale} present`).toBe(false);
+    }
+  });
+
+  it("is Petra-only: no Dead Sea in any customer-facing field", () => {
+    // The historical slug/route/canonical keep "morze-martwe" by design and are
+    // NOT customer-facing marketing copy, so they are excluded from this check.
+    const customerFacing = JSON.stringify({
+      title: petra?.title,
+      h1: petra?.h1,
+      shortDescription: petra?.shortDescription,
+      overview: petra?.overview,
+      highlights: petra?.highlights,
+      attractions: petra?.attractions,
+      itinerary: petra?.itinerary,
+      included: petra?.included,
+      excluded: petra?.excluded,
+      whatToBring: petra?.whatToBring,
+      requirements: petra?.requirements,
+      faqs: petra?.faqs,
+      seo: { title: petra?.seo.title, description: petra?.seo.description },
+    });
+    expect(/Morz[eu]\s+Martw[ey]m?/i.test(customerFacing)).toBe(false);
+  });
+
+  it("preserves the historical 'morze-martwe' slug and canonical (SEO stability)", () => {
+    expect(petra?.slug).toBe("jordania-petra-morze-martwe");
+    expect(petra?.route).toBe("/wycieczki-z-sharm-el-sheikh/jordania-petra-morze-martwe");
+    expect(petra?.seo.canonicalPath).toBe(
+      "/wycieczki-z-sharm-el-sheikh/jordania-petra-morze-martwe/",
+    );
+  });
+});

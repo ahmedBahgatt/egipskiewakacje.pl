@@ -18,6 +18,12 @@ export interface BookingTourOption {
   childAgeMin?: number;
   /** Oldest paying child age (default 11). Drives the children-count label. */
   childAgeMax?: number;
+  /**
+   * One fixed price for every passenger regardless of age. When true the form
+   * shows a single "Liczba osób" counter (no adult/child split, so no age-based
+   * discount or free-infant is ever implied) and sends one headcount.
+   */
+  uniform?: boolean;
 }
 
 /** A selectable purchase choice (e.g. a guide-language fare tier). */
@@ -77,6 +83,7 @@ export function BookingForm({
   const [started, setStarted] = useState(false);
 
   const activeTour = tours.find((t) => t.slug === tourSlug) ?? tours[0];
+  const isUniform = !!activeTour?.uniform;
   const childAgeMin = activeTour?.childAgeMin ?? 5;
   const childAgeMax = activeTour?.childAgeMax ?? 11;
   const childrenLabel = `Dzieci ${childAgeMin}–${childAgeMax} lat`;
@@ -88,7 +95,9 @@ export function BookingForm({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const values = { date, hotel, adults, children, notes };
+    // A uniform tour collects a single participant count in `adults`; children
+    // is always 0 so no stale per-child value can leak into the request.
+    const values = { date, hotel, adults, children: isUniform ? 0 : children, notes };
     const result = validateBooking(values);
 
     if (!result.valid) {
@@ -110,9 +119,10 @@ export function BookingForm({
       date,
       hotel,
       adults,
-      children,
+      children: isUniform ? 0 : children,
       childAgeMin,
       childAgeMax,
+      ...(isUniform ? { uniform: true } : {}),
       ...(chosen ? { choice: chosen } : {}),
       notes,
       pageUrl: absoluteUrl(tour.canonicalPath),
@@ -220,7 +230,7 @@ export function BookingForm({
         <div className={styles.row}>
           <div className={styles.field}>
             <label htmlFor={fieldId.adults}>
-              Liczba dorosłych <span className={styles.req}>*</span>
+              {isUniform ? "Liczba osób" : "Liczba dorosłych"} <span className={styles.req}>*</span>
             </label>
             <input
               id={fieldId.adults}
@@ -237,20 +247,28 @@ export function BookingForm({
             {err("adults")}
           </div>
 
-          <div className={styles.field}>
-            <label htmlFor={fieldId.children}>{childrenLabel}</label>
-            <input
-              id={fieldId.children}
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={10}
-              value={children}
-              onChange={(e) => setChildren(Math.max(0, Math.min(10, Number(e.target.value) || 0)))}
-              onFocus={onFirstInteraction}
-            />
-          </div>
+          {/* Uniform all-ages tours price every passenger the same, so there is no
+              separate (potentially "discounted" or "free") children counter. */}
+          {!isUniform && (
+            <div className={styles.field}>
+              <label htmlFor={fieldId.children}>{childrenLabel}</label>
+              <input
+                id={fieldId.children}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={10}
+                value={children}
+                onChange={(e) => setChildren(Math.max(0, Math.min(10, Number(e.target.value) || 0)))}
+                onFocus={onFirstInteraction}
+              />
+            </div>
+          )}
         </div>
+
+        {isUniform && (
+          <p className={styles.uniformNote}>Ta sama cena za każdą osobę, niezależnie od wieku.</p>
+        )}
 
         {/* Optional notes are collapsed by default so the initial form is shorter. */}
         {notesOpen ? (

@@ -9606,37 +9606,38 @@ export const tours: Tour[] = [
   {
     "slug": "jordania-petra-morze-martwe",
     "route": "/wycieczki-z-sharm-el-sheikh/jordania-petra-morze-martwe",
-    "title": "Wycieczka z Sharm el Sheikh do Jordanii - Petra i Morze Martwe",
-    "h1": "Wycieczka z Sharm el Sheikh do Jordanii - Petra i Morze Martwe",
+    "title": "Wycieczka do Petry z Sharm el Sheikh - Jordania",
+    "h1": "Wycieczka z Sharm el Sheikh do Jordanii - Petra",
     "destination": "sharm-el-sheikh",
     "category": "miedzynarodowe",
     "departure": "Sharm el Sheikh",
-    "shortDescription": "Całodniowa wycieczka międzynarodowa z Sharm el Sheikh do Jordanii: rejs łodzią przez Morze Czerwone, zwiedzanie skalnej Petry i kąpiel w Morzu Martwym. Dla podróżnych, którzy chcą w jeden dzień odwiedzić drugi kraj.",
-    "overview": "Wyprawa zaczyna się rejsem łodzią z Egiptu do Jordanii, a następnie prowadzi do Petry - wykutego w różowej skale antycznego miasta Nabatejczyków, wpisanego na listę światowego dziedzictwa. Po zwiedzaniu przewidziany jest obiad w lokalnej restauracji.\n\nDrugim punktem dnia jest Morze Martwe, gdzie dzięki wyjątkowemu zasoleniu można bez wysiłku utrzymać się na powierzchni wody. Po relaksie następuje powrót do Sharm el Sheikh.\n\nJest to wycieczka międzynarodowa, dlatego wymaga ważnego paszportu i dopełnienia formalności granicznych. Wymagane dokumenty potwierdzamy przy rezerwacji. Nad grupą czuwa przewodnik anglojęzyczny.",
+    "shortDescription": "Całodniowa międzynarodowa wycieczka z Sharm el Sheikh do Jordanii: rejs łodzią z Egiptu, zwiedzanie Petry, obiad w lokalnej restauracji i powrót do hotelu. Przewodnik anglojęzyczny. Cena 280 USD za osobę, niezależnie od wieku - ta sama stawka dla dorosłych, dzieci i niemowląt. Wymagany ważny paszport. Dostępność: wtorek-środa oraz piątek-sobota.",
+    "overview": "Wycieczka z Sharm el Sheikh do Jordanii to całodniowa, międzynarodowa wyprawa, której głównym punktem jest Petra - słynne miasto wykute w skale. Z hotelu w Sharm el Sheikh jedziesz do punktu przeprawy, skąd płyniesz łodzią z Egiptu do Jordanii, zwiedzasz Petrę, jesz obiad w lokalnej restauracji i wracasz do hotelu. Opiekę sprawuje przewodnik anglojęzyczny. Cena wynosi 280 USD za osobę, niezależnie od wieku - obowiązuje jedna stawka dla dorosłych, dzieci i niemowląt. To wycieczka międzynarodowa, dlatego wymagany jest ważny paszport.\n\nPetra to główna atrakcja całego dnia - starożytne miasto wykute w czerwonych skałach, znane z monumentalnych fasad i niesamowitych widoków. Zwiedzanie wiąże się ze sporą ilością chodzenia, dlatego warto zabrać wygodne buty, nakrycie głowy, krem z filtrem i wodę.\n\nWycieczka odbywa się w wybrane dni: wtorek-środa oraz piątek-sobota. Dokładną godzinę odbioru z hotelu potwierdzamy przed wyjazdem. W cenie są transfer z i do hotelu w Sharm el Sheikh, obiad oraz opieka przewodnika anglojęzycznego. Zakres biletów wstępu do Petry oraz rejsu zależy od wariantu oferty - potwierdzamy go przy rezerwacji. Nie pobieramy przedpłaty online - za wycieczkę płacisz dopiero przy rozpoczęciu wycieczki.",
     "heroImage": {
       "src": "/media/tours/s-jordania-petra-morze-martwe",
-      "alt": "Wycieczka z Sharm el Sheikh do Jordanii - Petra i Morze Martwe - zdjęcie poglądowe",
+      "alt": "Wycieczka z Sharm el Sheikh do Jordanii - Petra - zdjęcie poglądowe",
       "width": 1600,
       "height": 1000
     },
     "gallery": [
       {
         "src": "/media/tours/s-jordania-petra-morze-martwe",
-        "alt": "Wycieczka z Sharm el Sheikh do Jordanii - Petra i Morze Martwe - zdjęcie poglądowe",
+        "alt": "Wycieczka z Sharm el Sheikh do Jordanii - Petra - zdjęcie poglądowe",
         "width": 1600,
         "height": 1000
       }
     ],
     "price": {
       "mode": "perPerson",
-      "amount": 255,
+      "amount": 280,
       "unit": "os.",
       "currency": "USD",
       "from": false,
+      "uniform": true,
       "options": [
         {
-          "label": "Dorosły",
-          "amount": 255,
+          "label": "Cena za osobę",
+          "amount": 280,
           "currency": "USD"
         }
       ]
@@ -9649,95 +9650,106 @@ export const tours: Tour[] = [
       "Sobota"
     ],
     "durationLabel": "Całodniowa (wycieczka międzynarodowa)",
-    "pickupLabel": "Wczesny poranek (godzina potwierdzana)",
-    "transport": "Rejs łodzią z Egiptu do Jordanii, transfer busem z/do hotelu w Sharm el Sheikh",
+    "pickupLabel": "Odbiór potwierdzamy przed wyjazdem",
+    "transport": "Transfer z/do hotelu w Sharm el Sheikh; rejs łodzią z Egiptu do Jordanii",
     "guide": {
-      "label": "Potwierdzamy przed rezerwacją",
+      "label": "Przewodnik anglojęzyczny",
       "polishConfirmed": false
     },
     "highlights": [
+      "Petra - słynne miasto wykute w skale, jeden z cudów świata",
+      "Całodniowa wycieczka międzynarodowa do Jordanii z rejsem łodzią",
       "Rejs łodzią z Egiptu do Jordanii",
-      "Petra - miasto wykute w skale",
-      "Kąpiel w Morzu Martwym",
-      "Obiad w lokalnej restauracji"
+      "Obiad w lokalnej restauracji i przewodnik anglojęzyczny",
+      "Jedna cena 280 USD za osobę, niezależnie od wieku",
+      "Wymagany ważny paszport; dostępność: wtorek-środa oraz piątek-sobota"
     ],
     "itinerary": [
       {
         "title": "Odbiór z hotelu",
-        "description": "Poranny odbiór z hotelu w Sharm el Sheikh i przejazd do portu."
+        "description": "Odbiór z hotelu w Sharm el Sheikh o ustalonej godzinie. Dokładną godzinę potwierdzamy przed wyjazdem - zależy od zakwaterowania i procedur granicznych."
       },
       {
-        "title": "Rejs do Jordanii",
-        "description": "Przeprawa łodzią przez Morze Czerwone z Egiptu do Jordanii."
+        "title": "Przejazd do przeprawy",
+        "description": "Przejazd do punktu przeprawy i przygotowanie do rejsu łodzią."
+      },
+      {
+        "title": "Rejs łodzią z Egiptu do Jordanii",
+        "description": "Przeprawa łodzią z Egiptu do Jordanii - to międzynarodowa część wyprawy."
       },
       {
         "title": "Zwiedzanie Petry",
-        "description": "Zwiedzanie antycznego miasta Petra, wykutego w różowej skale przez Nabatejczyków."
+        "description": "Zwiedzanie Petry - starożytnego miasta wykutego w skale, z monumentalnymi fasadami. Trasa obejmuje najważniejsze punkty; pamiętaj o sporej ilości chodzenia."
       },
       {
-        "title": "Obiad",
-        "description": "Obiad w lokalnej restauracji w trakcie programu."
-      },
-      {
-        "title": "Morze Martwe",
-        "description": "Relaks i kąpiel w Morzu Martwym, którego zasolenie pozwala bez trudu unosić się na wodzie."
+        "title": "Obiad w lokalnej restauracji",
+        "description": "Przerwa na obiad w lokalnej restauracji."
       },
       {
         "title": "Powrót do Sharm el Sheikh",
-        "description": "Powrót rejsem do Egiptu i transfer do hotelu w Sharm el Sheikh."
+        "description": "Powrót w kierunku Sharm el Sheikh i transfer do hotelu."
       }
     ],
     "included": [
       "Transfer z/do hotelu w Sharm el Sheikh",
-      "Rejs łodzią z Egiptu do Jordanii i z powrotem",
       "Obiad w lokalnej restauracji",
       "Opieka przewodnika anglojęzycznego"
     ],
     "excluded": [
-      "Napoje",
-      "Wydatki osobiste",
-      "Napiwki"
+      "Wydatki osobiste i zakupy",
+      "Napoje"
     ],
     "transferSupplements": [],
     "extras": [],
     "whatToBring": [
       "Ważny paszport",
-      "Strój kąpielowy i ręcznik na Morze Martwe",
-      "Wygodne obuwie na zwiedzanie Petry",
-      "Nakrycie głowy, okulary i krem z filtrem UV",
-      "Gotówka na napoje i drobne wydatki"
+      "Wygodne buty (w Petrze sporo się chodzi)",
+      "Nakrycie głowy i krem z filtrem UV",
+      "Woda do picia",
+      "Gotówka na drobne wydatki osobiste"
     ],
     "requirements": [
-      "Wymagany ważny paszport - to podróż międzynarodowa do Jordanii",
-      "Wymagane dokumenty i formalności graniczne potwierdzamy przy rezerwacji na WhatsApp"
+      "Wymagany ważny paszport (wycieczka międzynarodowa do Jordanii)",
+      "Wymogi wizowe i formalności wjazdowe zależą od obywatelstwa - potwierdzamy przed rezerwacją",
+      "Zwiedzanie Petry wiąże się ze sporą ilością chodzenia",
+      "Zakres biletów wstępu i rejsu potwierdzamy przy rezerwacji",
+      "Dokładną godzinę odbioru z hotelu potwierdzamy przed wyjazdem"
     ],
-    "cancellationPolicy": "Rezerwacja jest wstępna - wymagane dokumenty, dostępność terminu i godzinę odbioru z hotelu potwierdzamy na WhatsApp. Nie pobieramy płatności online. Ze względu na charakter międzynarodowy prosimy o kontakt z odpowiednim wyprzedzeniem.",
+    "cancellationPolicy": "Rezerwację potwierdzamy na WhatsApp - to rezerwacja wstępna, bez płatności online. Ponieważ to wyjazd międzynarodowy, potwierdzamy wymagane dokumenty, dostępność terminu, godzinę odbioru i zakres oferty. Za wycieczkę płacisz dopiero przy rozpoczęciu wycieczki. Jeśli chcesz zmienić lub odwołać termin, daj nam znać z wyprzedzeniem.",
     "featured": false,
     "faqs": [
       {
+        "question": "Ile kosztuje wycieczka do Petry z Sharm el Sheikh?",
+        "answer": "Cena wycieczki wynosi 280 USD za osobę. Obowiązuje jedna stawka dla wszystkich uczestników, niezależnie od wieku - dla dorosłych, dzieci i niemowląt. W cenie są transfer z/do hotelu, obiad oraz opieka przewodnika anglojęzycznego."
+      },
+      {
+        "question": "Czy dzieci mają zniżkę na wycieczkę do Petry?",
+        "answer": "Nie. Cena wynosi 280 USD za osobę zarówno dla dorosłych, jak i dla dzieci oraz niemowląt - nie ma zniżek ani miejsc bezpłatnych ze względu na wiek."
+      },
+      {
+        "question": "W jakie dni odbywa się wycieczka?",
+        "answer": "Wycieczka odbywa się w wybrane dni: wtorek-środa oraz piątek-sobota. Konkretny termin potwierdzamy przy rezerwacji."
+      },
+      {
+        "question": "Jak jedzie się z Egiptu do Jordanii i czy przeprawa jest łodzią?",
+        "answer": "Dzień zaczyna się od odbioru z hotelu i przejazdu do punktu przeprawy, skąd płynie się łodzią z Egiptu do Jordanii. Dokładną logistykę i godziny potwierdzamy przed wyjazdem, bo zależą od zakwaterowania i procedur granicznych."
+      },
+      {
         "question": "Czy potrzebny jest paszport?",
-        "answer": "Tak. To wycieczka międzynarodowa do Jordanii, dlatego wymagany jest ważny paszport. Wymagane dokumenty i formalności potwierdzamy przy rezerwacji na WhatsApp."
+        "answer": "Tak. To wycieczka międzynarodowa do Jordanii, więc wymagany jest ważny paszport. Bez ważnego paszportu udział nie jest możliwy."
       },
       {
-        "question": "W które dni odbywa się wyjazd?",
-        "answer": "Terminy przypadają w dni wtorek-środa oraz piątek-sobota. Dostępność konkretnej daty potwierdzamy indywidualnie."
-      },
-      {
-        "question": "Jak dociera się do Jordanii?",
-        "answer": "Trasa z Egiptu do Jordanii pokonywana jest łodzią przez Morze Czerwone, a transfer z hotelu i z powrotem realizowany jest busem."
-      },
-      {
-        "question": "Co obejmuje cena?",
-        "answer": "Cena 255 USD za osobę obejmuje transfer z/do hotelu w Sharm el Sheikh, obiad oraz opiekę przewodnika anglojęzycznego. Napoje i wydatki osobiste są dodatkowo płatne."
+        "question": "Czy bilety wstępu do Petry są w cenie?",
+        "answer": "Zakres biletów wstępu do Petry oraz rejsu zależy od wariantu oferty. Przed rezerwacją potwierdzamy, co dokładnie obejmuje cena w Twoim przypadku, dlatego warto o to zapytać."
       }
     ],
     "seo": {
-      "title": "Petra i Morze Martwe z Sharm el Sheikh - Jordania",
-      "description": "Wycieczka z Sharm el Sheikh do Jordanii: Petra, Morze Martwe, rejs łodzią i obiad. 255 USD/os., wymagany paszport.",
+      "title": "Petra z Sharm el Sheikh - wycieczka do Jordanii, 280 USD",
+      "description": "Odkryj Petrę podczas wycieczki z Sharm el Sheikh do Jordanii. Rejs łodzią z Egiptu, zwiedzanie Petry i obiad. Cena 280 USD za osobę, niezależnie od wieku.",
       "canonicalPath": "/wycieczki-z-sharm-el-sheikh/jordania-petra-morze-martwe/",
       "ogImage": "/media/og/sharm-el-sheikh.jpg"
     },
-    "updatedAt": "2026-08-09"
+    "updatedAt": "2026-12-22"
   },
   {
     "slug": "white-island-ras-mohamed",

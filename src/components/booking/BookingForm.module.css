@@ -36,6 +36,7 @@
 }
 .req { color: var(--primary); }
 .hint { font-size: 0.8rem; color: var(--text-muted); }
+.uniformNote { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
 
 .field input,
 .field select,

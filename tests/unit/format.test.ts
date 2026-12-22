@@ -54,6 +54,13 @@ describe("priceHeadline - tour-detail booking card ('od' is data-driven by price
     expect(h.value).toBe("od 75 USD");
     expect(h.captionLong).toBe("za łódź");
   });
+
+  it("uniform all-ages tour: caption is 'za osobę', never 'za osobę dorosłą'", () => {
+    const h = priceHeadline({ amount: 280, currency: "USD", unit: "os.", from: false, uniform: true });
+    expect(h.value).toBe("280 USD");
+    expect(h.captionLong).toBe("za osobę");
+    expect(h.captionShort).toBe("os.");
+  });
 });
 
 describe("formatMoney - unchanged numeric formatting", () => {

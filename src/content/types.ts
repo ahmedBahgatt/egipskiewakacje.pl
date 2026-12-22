@@ -127,6 +127,13 @@ export interface PriceTier {
    */
   childAgeMax?: number;
   infantFree?: boolean;
+  /**
+   * One fixed price for every passenger regardless of age (no adult/child/infant
+   * split, no free tier). When true the booking form collects a single
+   * participant count and the headline reads "za osobę" rather than "za osobę
+   * dorosłą". Authored in Sanity (`priceUniformAllAges`); unset = normal tiers.
+   */
+  uniform?: boolean;
   /** Optional short note under the price table (e.g. transfer/season caveat). */
   note?: string;
   /**

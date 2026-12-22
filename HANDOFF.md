@@ -1,6 +1,66 @@
 # Egipskie Wakacje - Project Handoff (current state)
 
-Last update: **Site-wide content/brand/linguistic/trust QA closure - 2026-12-20 (LIVE).**
+Last update: **Jordania/Petra (Sharm) repriced to a flat 280 USD all-ages + Dead Sea fully removed - 2026-12-22.**
+
+## 0W. JORDANIA/PETRA (SHARM) - FLAT 280 ALL-AGES + DEAD SEA REMOVED (2026-12-22)
+Owner decision (final): one fixed **280 USD per person for every age** (no child/infant discount,
+no free tier); excursion is now **Petra-only** (Dead Sea definitively removed from the product).
+Sekrety mirror was edited the same day (visible 280, Petra-only) but left stale title/meta/schema
+(240/Morze Martwe) - we used the owner's confirmation, not a Sekrety scrape.
+- **Sanity doc** `tour.sharm-el-sheikh.jordania-petra-morze-martwe`: rev `JHyMA8oD6C24BrqVqZb9Kv`
+  -> `WuCeZndTds2osK85pSkMtM` (revision-locked patch). priceAmount 270->280, priceFrom=false,
+  **priceUniformAllAges=true**, priceOptions collapsed 4-tier (270/240/190/120) -> single
+  `Cena za osobę 280`. priceInfantFree/priceChildAgeMin/priceChild stay UNSET (no free-child hint).
+  Rewrote priceNote, shortDescription, overview (dropped the Dead Sea paragraph, kept passport/
+  visa/no-prepay), highlights[4], attractions[2], planningNote, faqs (reworded fq0/fq1, **removed
+  the Dead Sea FAQ fq5** -> 15->14), seoTitle/seoDescription (280). H1, title, slug, canonical,
+  route, images/ALT, itinerary, availability, guide, included/excluded UNCHANGED.
+- **Slug kept** `jordania-petra-morze-martwe` (SEO stability). "morze-martwe" allowed ONLY in
+  slug/route/canonical/sitemap - never in visible copy/title/meta/FAQ/schema. No redirect, no new page.
+- **New data-driven uniform-pricing model** (backward-compatible, all other tours unchanged):
+  Sanity `priceUniformAllAges` -> GROQ `price.uniform` -> `PriceTier.uniform`. When true the shared
+  BookingForm shows ONE "Liczba osób" counter (no adults/children split, no free-infant implication),
+  priceHeadline caption reads "za osobę" (not "za osobę dorosłą"), and the WhatsApp message sends a
+  single "Liczba osób: N" line. Files: types.ts, lib/format.ts, lib/whatsapp.ts, BookingForm.tsx(+css),
+  TourDetail.tsx, sanity/queries.ts, sanity/map.ts, studio schema tour.ts.
+- **Booking is a WhatsApp lead flow with NO in-app total** (by design): flat 280 x headcount.
+  Verified arithmetic: 1=280, 2=560, 3=840, 2+1 child=840, 2+1 infant=840, 2+1+1=1120, 3+2=1400.
+- **Local fallback** `src/content/local/tours.ts` (dormant, prod=sanity) synced to 280/uniform/
+  Petra-only. **Regression tests added**: tour-inventory (Petra 280/uniform/no-DeadSea/no-old-price/
+  slug-preserved), whatsapp (uniform line), format (uniform caption). 212 unit tests green.
+- Finisher `studio/seed/finish-jordania-petra-sharm.mjs` is untracked (not deployed) and now stale;
+  do NOT re-run it (would restore 270/Dead Sea). Backup of pre-change doc:
+  scratchpad `petra-backup-20261222-143808/{published,after}.json` (NOT committed).
+
+## 0Y. IMAGE / BRAND PIXEL-OCR AUDIT - PHASE CLOSED (2026-12-20)
+
+## 0Y. IMAGE / BRAND PIXEL-OCR AUDIT - PHASE CLOSED (2026-12-20)
+Full pixel pass completing section 0Z's "OCR pending" item. Report-only: **0 images modified or
+deleted, 0 production content changed.** Installed tesseract 5.5.6 (pol+eng) + ImageMagick 7.1.2
+(owner-authorized, local dev only).
+- **Coverage 486/486** unique publicly-used image assets: 100% downloaded, 100% OCR'd (pol+eng),
+  100% visually inspected (12 montage contact sheets at 485 + full-size review of the 1 retry +
+  all canyon/graphic suspects). 79 orphan (unused) assets left untouched.
+- **OCR result:** 0 competitor-brand tokens, 0 website/URL tokens, 0 emails, 0 real phone numbers.
+  (2 "phone" regex hits were filename-hash false positives inside sheet header lines, not OCR text.)
+- **Visual result:** 0 competitor logos, 0 watermarks, 0 incorrect-branding. Only brand text seen
+  is EW's own "egipskiewakacje.pl" blog-cover graphic (correct first-party; OCR missed it on low
+  contrast, visual pass caught it). All on-image signage = REAL attractions/vessels/vehicles, not
+  competitor agencies (Royal Seascope, Glass Bottom, Eden Island, Paradise, Bianca Island Utopia,
+  Hurghada Grand Aquarium, IB Magawish, Hula Hula, Mini Egypt Park, Aqua Blue boat, Polaris RZR).
+- **1 real finding (ASSET REPLACEMENT REQUIRED, needs owner-supplied imagery):** 2 USA Antelope
+  Canyon (Arizona) photos are live on `tour.sharm-el-sheikh.blue-hole-kolorowy-kanion`, labeled
+  "Kolorowy Kanion na Synaju" - the **hero + OG/social-share image** (`90406ba...-900x600`,
+  gallery[0]) and gallery[4] (`4e771dc...-740x440`). Affected URL:
+  `/wycieczki-z-sharm-el-sheikh/blue-hole-kolorowy-kanion/` plus every card that renders this
+  tour's hero (Sharm listing, `synaj` category, related-tours). gallery[2] (`6305947...`) is
+  plausibly the real Sinai Colored Canyon (OK, lower confidence). Not fixable without new photos;
+  left unchanged per report-only scope. To replace: get a real Sinai Colored Canyon shot (dry
+  orange walls, sandy floor) + optionally a Dahab coast shot, re-run
+  `studio/seed/finish-blue-hole-kolorowy-kanion.mjs`. Do NOT reuse the Antelope/Zion USA images.
+- **Content & brand QA phase CLOSED.** No further image or content work pending in this phase.
+  (Separate, still-open: performance Phase-2 - see 0C; and the Antelope-canyon asset replacement
+  above, which is blocked on owner-supplied imagery.)
 
 ## 0Z. FINAL SITE-WIDE QA CLOSURE (2026-12-20)
 Full qualitative pass on top of the brand-independence cleanup. Read all 146 rewritten
@@ -15,8 +75,8 @@ fields in context + scanned all 117 published docs.
 - **Pricing integrity**: numeric-diff across all 146 rewrites = 0; 0 stray/mismatched prose
   prices across 79 tours; 0 real cross-field contradictions (guide-lang, priceFrom, inc/exc all
   verified legit). Tiran 40 / Seascope 20 + 1 USD NP fee intact.
-- **Images**: 486 used assets, 0 filename / 0 alt brand tokens; 7 text-bearing graphics + logo
-  visually inspected = 0 leakage. Full pixel OCR pending (tesseract not installed).
+- **Images**: 486 used assets, 0 filename / 0 alt brand tokens. (Full pixel OCR + contact-sheet
+  visual pass now DONE - see 0Y: 0 competitor branding; 1 wrong-location finding on blue-hole.)
 - **Regression guard improved**: content-audit.mjs now HARD (build-block) + WARN (review) tiers,
   expanded source/AI-artifact/research-note patterns + tour-pricing-presence gate; unit test has
   positive+negative cases (204 tests green). All Sanity edits via revision-safe patches.
